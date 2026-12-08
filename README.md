@@ -29,3 +29,8 @@ Koleksi yang dibuat otomatis di database `tes_akhir_semester`:
 2. https://share.streamlit.io -> New app -> pilih repo dan `app.py`
 3. Advanced settings -> Secrets -> isi `MONGODB_URI = "..."`
 4. Daftarkan URL aplikasi di https://mdsfsmuksw.my.id/materi-belajar/streamlit
+
+
+## Anggota Kelompok
+- Fellisca Novelia (672023132)
+- Giovani Andy Prima (672023100) - [klasifikasi dan clustering]
