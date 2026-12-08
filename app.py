@@ -34,6 +34,20 @@ st.set_page_config(page_title="Tes Akhir Semester - Machine Learning", page_icon
 
 DB_NAME = "tes_akhir_semester"
 
+# Anggota kelompok. Tambahkan anggota baru dengan menyalin satu baris {...} di bawah.
+ANGGOTA = [
+    {"nama": "Fellisca Novelia", "nim": "672023132", "github": "672023132"},
+    {"nama": "Giovani Andy Prima", "nim": "672023100", "github": "672023100-boop"},
+]
+
+
+def anggota_markdown() -> str:
+    """Daftar anggota dalam format markdown (dipakai di Beranda dan sidebar)."""
+    return "\n".join(
+        f"- **{a['nama']}** ({a['nim']}) - [GitHub: {a['github']}](https://github.com/{a['github']})"
+        for a in ANGGOTA
+    )
+
 # ----------------------------------------------------------------------------
 # MongoDB
 # ----------------------------------------------------------------------------
@@ -124,6 +138,8 @@ def page_home():
         "- **Dataset & Retraining** - unggah CSV, simpan ke MongoDB, latih ulang model\n"
         "- **Komentar** - isian publik, ditampilkan dan disimpan ke MongoDB"
     )
+    st.subheader("👥 Anggota Kelompok")
+    st.markdown(anggota_markdown())
     db = get_db()
     if db is not None:
         st.success("MongoDB terhubung.")
@@ -468,4 +484,7 @@ PAGES = {
 }
 
 choice = st.sidebar.radio("Menu", list(PAGES))
+st.sidebar.divider()
+st.sidebar.markdown("**👥 Anggota Kelompok**")
+st.sidebar.markdown(anggota_markdown())
 PAGES[choice]()
